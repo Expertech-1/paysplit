@@ -20,7 +20,7 @@ is mocked in the deployed app.
 | **Drizzle ORM + drizzle-kit** | Type-safe, parameterised SQL that stays close to SQL, plus versioned migrations that CI applies before each deploy. |
 | **Custom auth (argon2id, `jose` EdDSA JWTs, rotating refresh tokens)** | Full control over the session model a fintech needs: 15-minute access tokens, refresh tokens stored only as hashes and rotated on every use, reuse detection that revokes the session family, and immediate logout. argon2id is the current OWASP recommendation for password hashing. |
 | **Zod 4 + zod-openapi** | One schema validates each request (unknown keys rejected) and generates the OpenAPI spec, so the contract can never drift from the code. |
-| **Transactional outbox (Postgres)** | Emails, Paystack calls and transfer checks are written in the same transaction as the change that causes them, then delivered by a worker with retries, backoff and an idempotency key. Nothing is fire and forget, and no extra queue service is needed. |
+| **Transactional outbox (Postgres)** | Emails, payment provider calls and transfer checks are written in the same transaction as the change that causes them, then delivered by a worker with retries, backoff and an idempotency key. Nothing is fire and forget, and no extra queue service is needed. |
 | **pino** | Fast structured JSON logs, with redaction of tokens, passwords, identity numbers and account numbers. |
 | **Sentry (free tier)** | Error tracking, configured never to collect bodies, headers or cookies. |
 | **pdfkit + Noto Sans** | Receipts and statements as real PDFs generated on the server; Noto Sans renders `₦` and Yoruba letters that built-in PDF fonts cannot. |
@@ -41,8 +41,8 @@ is mocked in the deployed app.
 | Choice | Why |
 | --- | --- |
 | **Prembly (sandbox)** for KYC | Nigerian provider with BVN, NIN and a liveness check in one free sandbox. It sits behind a `VerificationProvider` port with a country router, so another region's provider is a new adapter, not a rewrite. |
-| **Paystack (test mode)** for payments | Nigerian dedicated virtual accounts for salary collection, transfers to Nigerian banks, bank account lookup and signed webhooks, all free in test mode. It sits behind a `PaymentProvider` port; the split engine and ledger never import it. |
-| **Resend** for email | Free tier with a simple HTTP API, called directly with an idempotency key so outbox retries send once. |
+| **HePaid (test mode)** for payments | The gateway named in the brief (Monnify underneath). Virtual accounts for salary collection (opened with the user's verified BVN or NIN, which is passed through and never stored), transfers to Nigerian banks, bank account lookup, a hosted checkout for admin test pay-ins and HMAC-SHA256 signed webhooks. Every write carries an idempotency key. It sits behind a `PaymentProvider` port; the split engine and ledger never import it. Paystack was used first and replaced when the brief changed. |
+| **ZeptoMail** for email | The account issued with the brief. Sent over ZeptoMail's HTTPS API with the SMTP token, because Render's free plan blocks SMTP ports. The outbox delivers each email at least once with its message id in a header; ZeptoMail has no idempotency key, so a rare retry after a lost response can send twice. |
 
 ## Hosting and delivery
 
@@ -72,7 +72,7 @@ is mocked in the deployed app.
 - **The pay cycle starts when salary lands, not on a calendar date.** A unique index allows one
   automatic split per user per Lagos month, so a retried webhook or a second pay-in can never
   double-run the split. Run Now only splits money that has not been split yet.
-- **Transfers are idempotent.** Each payout's Paystack reference is its own UUID; on a timeout or
-  refusal the API verifies with Paystack before any retry, and a status never goes backwards.
+- **Transfers are idempotent.** Each payout's HePaid reference (and Idempotency-Key) is its own UUID; on a
+  timeout or refusal the API verifies with HePaid before any retry, and a status never goes backwards.
 - **Webhooks** are verified on the raw body, stored with a unique provider event id and processed
   by the outbox worker, so the same event twice changes nothing.
