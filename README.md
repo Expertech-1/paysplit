@@ -43,7 +43,52 @@ Browser ──HTTPS──▶ Next.js on Vercel ──server to server, Bearer to
   migrates the database before Render deploys. Details in each repository's
   `docs/DEPLOYMENT.md`.
 
-## Status
+## Demo and write-up
 
-In progress. Auth and the ledger foundation are live; KYC, wallets, beneficiaries, split rules
-and payments are next. The demo video and the tool-choice write-up will be linked here.
+- **Demo video (3–5 min):** _link to be added_
+- **Tool choices and why:** [docs/TOOL_CHOICES.md](docs/TOOL_CHOICES.md)
+
+## What it does
+
+| Area | What is built |
+| --- | --- |
+| Accounts | Sign up, email verification, sign in, password reset and change, sign out everywhere, new-sign-in email alert |
+| KYC | BVN or NIN check plus a selfie liveness check with Prembly's sandbox. Unverified users can set up wallets, beneficiaries and rules but cannot move money |
+| Salary account | A Paystack dedicated virtual account per verified user. A pay-in arrives by signed webhook and triggers the split |
+| Wallets and beneficiaries | Savings wallets with targets and moves back to salary; beneficiaries checked by bank account lookup |
+| Split rules | Fixed amounts and percentages in priority order, previewed and validated against income before they go live |
+| Split engine | Runs automatically once per pay cycle when salary lands, and on Run Now. Beneficiary payouts go out as Paystack transfers that are safe to retry |
+| History | Split history, filterable transaction history, per-transaction detail, PDF receipts and PDF or CSV statements |
+| Admin | Overview, users, salary payments, test pay-ins (sandbox) and the audit log |
+
+## Run it locally
+
+Each repository has its own setup steps. In short (Node 22, pnpm 10, Docker):
+
+```bash
+# API on http://localhost:4000
+git clone https://github.com/Expertech-1/paysplit-api && cd paysplit-api
+pnpm install && cp .env.example .env && pnpm keys:generate   # paste the keys into .env
+pnpm db:test && pnpm db:migrate && pnpm dev
+
+# Web on http://localhost:3000 (in another terminal)
+git clone https://github.com/Expertech-1/paysplit-web && cd paysplit-web
+pnpm install && cp .env.example .env.local                    # set API_URL=http://localhost:4000
+pnpm dev
+```
+
+Sandbox keys (Paystack test, Prembly sandbox, Resend) go in the API's `.env`; the web app holds
+no provider keys. Full details: [paysplit-api README](https://github.com/Expertech-1/paysplit-api#readme),
+[paysplit-web README](https://github.com/Expertech-1/paysplit-web#readme).
+
+## Known gaps
+
+Kept honest so reviewers know what is and is not there:
+
+- KYC accepts any valid sandbox BVN or NIN with a live selfie. In production it would also match
+  name and date of birth to the profile, match the selfie to the ID photo, and allow one ID per
+  account.
+- Email covers verification, sign-in alerts, KYC result, salary received, transfers sent and
+  failed. There is no in-app notification centre, monthly summary or upcoming-split email yet.
+- No customer Settings page yet (profile and password change are only in the admin area), no
+  MFA and no self-service data export.
