@@ -59,6 +59,7 @@ Browser ──HTTPS──▶ Next.js on Vercel ──server to server, Bearer to
 | Split rules | Fixed amounts and percentages in priority order, previewed and validated against income before they go live |
 | Split engine | Runs automatically once per pay cycle when salary lands, and on Run Now. Beneficiary payouts go out as Paystack transfers that are safe to retry |
 | History | Split history, filterable transaction history, per-transaction detail, PDF receipts and PDF or CSV statements |
+| Settings | Profile, salary and transfer email preference, change password, sign out everywhere |
 | Admin | Overview, users, salary payments, test pay-ins (sandbox) and the audit log |
 
 ## Run it locally
@@ -90,5 +91,4 @@ Kept honest so reviewers know what is and is not there:
   account.
 - Email covers verification, sign-in alerts, KYC result, salary received, transfers sent and
   failed. There is no in-app notification centre, monthly summary or upcoming-split email yet.
-- No customer Settings page yet (profile and password change are only in the admin area), no
-  MFA and no self-service data export.
+- No MFA and no self-service data export yet.
