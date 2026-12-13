@@ -41,7 +41,7 @@ is mocked in the deployed app.
 | Choice | Why |
 | --- | --- |
 | **Prembly (sandbox)** for KYC | Nigerian provider with BVN, NIN and a liveness check in one free sandbox. It sits behind a `VerificationProvider` port with a country router, so another region's provider is a new adapter, not a rewrite. |
-| **HePaid (test mode)** for payments | The gateway named in the brief (Monnify underneath). Virtual accounts for salary collection (opened with the user's verified BVN or NIN, which is passed through and never stored), transfers to Nigerian banks, bank account lookup, a hosted checkout for admin test pay-ins and HMAC-SHA256 signed webhooks. Every write carries an idempotency key. It sits behind a `PaymentProvider` port; the split engine and ledger never import it. Paystack was used first and replaced when the brief changed. |
+| **HePaid (test mode)** for payments | The gateway named in the brief (Monnify underneath). Virtual accounts for salary collection (opened with the user's verified BVN or NIN, which is passed through and never stored), transfers to Nigerian banks, bank account lookup, a hosted checkout for admin test pay-ins and HMAC-SHA256 signed webhooks. Candidates can't open the HePaid console to get a webhook signing secret, so the live API runs without webhooks and checks HePaid for pay-ins and transfer status on a schedule instead. Every write carries an idempotency key. It sits behind a `PaymentProvider` port; the split engine and ledger never import it. Paystack was used first and replaced when the brief changed. |
 | **ZeptoMail** for email | The account issued with the brief. Sent over ZeptoMail's HTTPS API with the SMTP token, because Render's free plan blocks SMTP ports. The outbox delivers each email at least once with its message id in a header; ZeptoMail has no idempotency key, so a rare retry after a lost response can send twice. |
 
 ## Hosting and delivery
@@ -75,4 +75,5 @@ is mocked in the deployed app.
 - **Transfers are idempotent.** Each payout's HePaid reference (and Idempotency-Key) is its own UUID; on a
   timeout or refusal the API verifies with HePaid before any retry, and a status never goes backwards.
 - **Webhooks** are verified on the raw body, stored with a unique provider event id and processed
-  by the outbox worker, so the same event twice changes nothing.
+  by the outbox worker, so the same event twice changes nothing. Pay-ins found by polling go through
+  the same idempotent path.
