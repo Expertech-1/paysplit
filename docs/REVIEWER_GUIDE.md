@@ -1,6 +1,6 @@
 # Reviewer guide
 
-This guide lets you test PaySplit end to end on the live site in about 15 minutes. You don't need
+This guide lets you test PaySplit end to end on the live site in about 20 minutes. You don't need
 to install anything or sign up for any sandbox.
 
 ## Before you start
@@ -9,11 +9,13 @@ to install anything or sign up for any sandbox.
 | --- | --- |
 | Web app | https://paysplit-web-iota.vercel.app |
 | API health check | https://paysplit-api-r858.onrender.com/health (should show `{"status":"ok"}`) |
-| Demo logins | In the submission form, not in this public repository |
+| Demo customer and admin logins | In the submission form, not in this public repository |
 
-There are two demo logins:
+You'll use three accounts:
 
-- **Demo customer**: identity check (KYC) already approved and a salary account already open.
+- **Your own account**, which you create in step 1 to test sign-up, email and the identity check.
+- **Demo customer**: identity check (KYC) already approved and a salary account already open,
+  for the money flow.
 - **Demo admin**: can send sandbox test pay-ins and read the audit log.
 
 Open the API health check first. The API runs on a free plan, and if it has been idle the first
@@ -22,15 +24,32 @@ request can take up to a minute while it wakes up.
 Use a desktop browser. Use a private window for the admin, so the customer and the admin can be
 signed in at the same time.
 
-## 1. Sign in as the customer and look around (2 minutes)
+## 1. Create your own account (4 minutes)
 
-1. Open the web app and sign in with the **demo customer** login.
+This tests sign-up, the verification email and the identity check (KYC) with your own details.
+
+1. Open the web app, go to the sign-up page from the sign-in page, and use an email address you
+   can read.
+2. Open the verification email and confirm your address.
+3. Before you verify your identity, look around: you can create wallets, beneficiaries and rules,
+   but money actions are locked with a note that explains why. The API enforces this too.
+4. Open **Verify your identity**. Enter your country and phone number, then use the identity
+   provider's sandbox test BVN **54651333604**, then take a selfie with your camera for the
+   liveness check. Your identity check is approved.
+
+Your own account stops at the salary account. HePaid needs a real BVN or NIN to open one, and it
+must match the one you verified, so the sandbox test BVN can't open one. Use the demo customer for
+the money flow below.
+
+## 2. Sign in as the demo customer (2 minutes)
+
+1. Sign out, then sign in with the **demo customer** login.
 2. **Dashboard** shows the identity check as approved, the salary account balance and recent
    activity.
 3. The **Salary account** card shows the account's bank and number. This is a real sandbox
    virtual account from HePaid.
 
-## 2. Set up where the salary goes (4 minutes)
+## 3. Set up where the salary goes (4 minutes)
 
 1. Open **Destinations**.
 2. Under wallets, choose **Create wallet**. For example, name it "Savings" with a target of
@@ -44,7 +63,7 @@ signed in at the same time.
 5. Choose **Review and activate**. The review shows exactly how a salary would be split before
    the rules go live. Rules that add up to more than the salary are refused.
 
-## 3. Send the customer a salary (4 minutes)
+## 4. Send the customer a salary (4 minutes)
 
 In real life an employer pays into the salary account. In the sandbox, the admin does it with a
 test card.
@@ -67,7 +86,7 @@ test card.
    once a minute, so the status changes to confirmed within one to two minutes. Refresh the page
    to see it.
 
-## 4. Watch the split run (2 minutes)
+## 5. Watch the split run (2 minutes)
 
 1. Back in the customer window, refresh the **Dashboard**. The salary has arrived and been split
    automatically.
@@ -82,7 +101,7 @@ test card.
    right after the automatic split: it has nothing left to split from rules that already ran, and
    pressing it twice never runs the same split twice.
 
-## 5. Check the records (3 minutes)
+## 6. Check the records (3 minutes)
 
 As the customer:
 
@@ -100,18 +119,6 @@ As the admin:
 3. **Audit log** shows who did what and when: sign-ins, rule changes, the test pay-in and the
    transfers you just triggered.
 
-## Optional: sign up as a new customer
-
-This tests sign-up, email verification and the identity check. It can't open a salary account,
-because HePaid needs a real BVN or NIN for that.
-
-1. Open the sign-up page from the sign-in page and use an email address you can read.
-2. Open the verification email and confirm.
-3. Open **Verify your identity**. Use the identity provider's sandbox test BVN **54651333604**,
-   then take a selfie with your camera for the liveness check.
-4. Before verification, you can create wallets, beneficiaries and rules, but money actions are
-   locked with a note that explains why. The API enforces this too.
-
 ## Known limits
 
 - **Shared payment sandbox.** The HePaid test key in the brief is shared by every candidate, so
@@ -122,7 +129,7 @@ because HePaid needs a real BVN or NIN for that.
   secret. PaySplit checks HePaid for pay-ins about once a minute and checks transfer status on a
   schedule instead.
 - **New salary accounts need a real BVN or NIN.** HePaid's sandbox requires one, and allows only
-  one account per identity. That's why the demo customer comes ready-made.
+  one account per identity. That's why the money flow uses a ready-made demo customer.
 - **The identity check is set up for the sandbox.** Any valid sandbox BVN or NIN plus a live
   selfie passes. Production would also match the name and date of birth, and match the selfie to
   the ID photo.
