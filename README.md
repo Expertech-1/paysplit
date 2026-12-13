@@ -47,9 +47,8 @@ Browser ──HTTPS──▶ Next.js on Vercel ──server to server, Bearer to
   migrates the database before Render deploys. Details in each repository's
   `docs/DEPLOYMENT.md`.
 
-## Demo and write-up
+## Guides and write-up
 
-- **Demo video (3–5 min):** _link to be added_
 - **Reviewer guide:** [docs/REVIEWER_GUIDE.md](docs/REVIEWER_GUIDE.md)
 - **Tool choices and why:** [docs/TOOL_CHOICES.md](docs/TOOL_CHOICES.md)
 
