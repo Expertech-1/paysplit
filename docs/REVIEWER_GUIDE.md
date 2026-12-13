@@ -59,8 +59,13 @@ This tests sign-up, the verification email and the identity check (KYC) with you
 
 ## 4. Send the customer a salary (4 minutes)
 
-In real life an employer pays into the salary account. In the sandbox, the admin does it with a
-test card.
+**Why an admin funds the account.** In real life, the employer pays the salary into the salary
+account by bank transfer. In the sandbox, the employer's bank would be Monnify's bank simulator
+(HePaid runs on Monnify), but the simulator currently blocks most visitors. So PaySplit's admin
+area has a **test pay-in**: the admin pays the customer's salary on HePaid's sandbox checkout
+with a test card, and it arrives exactly as an employer's payment would, as salary received that
+triggers the split. Test pay-ins work only in the sandbox and are labelled as test pay-ins
+everywhere.
 
 1. In a private window, sign in with the **demo admin** login. Admins land on the admin area.
 2. Open **Test pay-ins** and choose **New test pay-in**.
