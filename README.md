@@ -54,10 +54,10 @@ Browser ──HTTPS──▶ Next.js on Vercel ──server to server, Bearer to
 | --- | --- |
 | Accounts | Sign up, email verification, sign in, password reset and change, sign out everywhere, new-sign-in email alert |
 | KYC | BVN or NIN check plus a selfie liveness check with Prembly's sandbox. Unverified users can set up wallets, beneficiaries and rules but cannot move money |
-| Salary account | A Paystack dedicated virtual account per verified user. A pay-in arrives by signed webhook and triggers the split |
+| Salary account | A HePaid virtual account per verified user, opened with the BVN or NIN they verified (never stored). A pay-in arrives by signed webhook and triggers the split |
 | Wallets and beneficiaries | Savings wallets with targets and moves back to salary; beneficiaries checked by bank account lookup |
 | Split rules | Fixed amounts and percentages in priority order, previewed and validated against income before they go live |
-| Split engine | Runs automatically once per pay cycle when salary lands, and on Run Now. Beneficiary payouts go out as Paystack transfers that are safe to retry |
+| Split engine | Runs automatically once per pay cycle when salary lands, and on Run Now. Beneficiary payouts go out as HePaid transfers that are safe to retry |
 | History | Split history, filterable transaction history, per-transaction detail, PDF receipts and PDF or CSV statements |
 | Settings | Profile, salary and transfer email preference, change password, sign out everywhere |
 | Admin | Overview, users, salary payments, test pay-ins (sandbox) and the audit log |
@@ -78,7 +78,7 @@ pnpm install && cp .env.example .env.local                    # set API_URL=http
 pnpm dev
 ```
 
-Sandbox keys (Paystack test, Prembly sandbox, Resend) go in the API's `.env`; the web app holds
+Sandbox keys (HePaid test, Prembly sandbox, ZeptoMail) go in the API's `.env`; the web app holds
 no provider keys. Full details: [paysplit-api README](https://github.com/Expertech-1/paysplit-api#readme),
 [paysplit-web README](https://github.com/Expertech-1/paysplit-web#readme).
 
