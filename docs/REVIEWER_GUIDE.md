@@ -9,14 +9,13 @@ to install anything or sign up for any sandbox.
 | --- | --- |
 | Web app | https://paysplit-web-iota.vercel.app |
 | API health check | https://paysplit-api-r858.onrender.com/health (should show `{"status":"ok"}`) |
-| Demo customer and admin logins | In the submission form, not in this public repository |
+| Admin login | In the submission form, not in this public repository |
 
-You'll use three accounts:
+You'll use two accounts:
 
-- **Your own account**, which you create in step 1 to test sign-up, email and the identity check.
-- **Demo customer**: identity check (KYC) already approved and a salary account already open,
-  for the money flow.
-- **Demo admin**: can send sandbox test pay-ins and read the audit log.
+- **Your own customer account**, which you create in step 1.
+- **Demo admin**: sends sandbox test pay-ins and reads the audit log. Its login is in the
+  submission form.
 
 Open the API health check first. The API runs on a free plan, and if it has been idle the first
 request can take up to a minute while it wakes up.
@@ -37,17 +36,12 @@ This tests sign-up, the verification email and the identity check (KYC) with you
    provider's sandbox test BVN **54651333604**, then take a selfie with your camera for the
    liveness check. Your identity check is approved.
 
-Your own account stops at the salary account. HePaid needs a real BVN or NIN to open one, and it
-must match the one you verified, so the sandbox test BVN can't open one. Use the demo customer for
-the money flow below.
+## 2. Open your salary account (1 minute)
 
-## 2. Sign in as the demo customer (2 minutes)
-
-1. Sign out, then sign in with the **demo customer** login.
-2. **Dashboard** shows the identity check as approved, the salary account balance and recent
-   activity.
-3. The **Salary account** card shows the account's bank and number. This is a real sandbox
-   virtual account from HePaid.
+1. On the **Dashboard**, the **Salary account** card asks for the BVN or NIN you verified. Enter
+   the same test BVN, **54651333604**, and choose **Get my salary account**.
+2. Within a minute the card shows a bank and account number. This is a real sandbox virtual
+   account from HePaid. PaySplit passes the BVN to HePaid and never stores it.
 
 ## 3. Set up where the salary goes (4 minutes)
 
@@ -65,12 +59,17 @@ the money flow below.
 
 ## 4. Send the customer a salary (4 minutes)
 
-In real life an employer pays into the salary account. In the sandbox, the admin does it with a
-test card.
+**Why an admin funds the account.** In real life, the employer pays the salary into the salary
+account by bank transfer. In the sandbox, the employer's bank would be Monnify's bank simulator
+(HePaid runs on Monnify), but the simulator currently blocks most visitors. So PaySplit's admin
+area has a **test pay-in**: the admin pays the customer's salary on HePaid's sandbox checkout
+with a test card, and it arrives exactly as an employer's payment would, as salary received that
+triggers the split. Test pay-ins work only in the sandbox and are labelled as test pay-ins
+everywhere.
 
 1. In a private window, sign in with the **demo admin** login. Admins land on the admin area.
 2. Open **Test pay-ins** and choose **New test pay-in**.
-3. Pick the demo customer, enter an amount (for example ₦50,000), choose **Review pay-in**, then
+3. Pick your own customer account, enter an amount (for example ₦50,000), choose **Review pay-in**, then
    **Start test pay-in**.
 4. On the pay-in page, choose **Pay in the sandbox**. This opens HePaid's sandbox checkout. Pay
    with the gateway's public test card:
@@ -88,7 +87,7 @@ test card.
 
 ## 5. Watch the split run (2 minutes)
 
-1. Back in the customer window, refresh the **Dashboard**. The salary has arrived and been split
+1. Back in your customer window, refresh the **Dashboard**. The salary has arrived and been split
    automatically.
 2. Open **Splits** and then the newest split. It lists each rule in the order it ran and what it
    moved:
@@ -128,8 +127,6 @@ As the admin:
 - **No webhooks.** Candidates can't open the HePaid console, so there is no webhook signing
   secret. PaySplit checks HePaid for pay-ins about once a minute and checks transfer status on a
   schedule instead.
-- **New salary accounts need a real BVN or NIN.** HePaid's sandbox requires one, and allows only
-  one account per identity. That's why the money flow uses a ready-made demo customer.
 - **The identity check is set up for the sandbox.** Any valid sandbox BVN or NIN plus a live
   selfie passes. Production would also match the name and date of birth, and match the selfie to
   the ID photo.
@@ -140,6 +137,7 @@ As the admin:
 | --- | --- |
 | The site is slow or shows an error on the first load | The API was asleep. Open the health check link, wait for `{"status":"ok"}`, then try again. |
 | "Too many attempts" | Rate limits protect sign-in and other sensitive actions. Wait a few minutes, then try again. |
+| The salary account card still says it is opening | Wait a minute and refresh. If it shows an error, choose to try again with the same test BVN. |
 | The test pay-in stays pending | Wait two minutes and refresh the pay-in page. If the checkout said the payment failed, start a new test pay-in. |
 | The beneficiary transfer failed | Expected if the shared sandbox balance is empty (see Known limits). The money is back in the salary account. |
 | No verification email | Check spam. You can ask for a new link from the email verification page. |
