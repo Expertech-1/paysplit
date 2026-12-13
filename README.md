@@ -7,8 +7,8 @@ double-entry ledger behind every kobo.
 Built for the Talent Nation Full Stack assessment. Web only.
 
 > **Reviewers, start here:** [docs/REVIEWER_GUIDE.md](docs/REVIEWER_GUIDE.md) walks through the
-> live app step by step: create your own account, then use a ready-made demo customer and admin
-> (logins in the submission form) for the money flow. It takes about 20 minutes and needs no setup.
+> live app step by step with your own account, funded by a sandbox test pay-in from the demo
+> admin (login in the submission form). It takes about 20 minutes and needs no setup.
 
 ## Live
 
